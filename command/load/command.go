@@ -300,75 +300,26 @@ rows:
 
 	if err := tx.Commit(); err != nil {
 		slog.Error("failed committing data to database", "error", err)
-		if isatty.IsTerminal(os.Stdout.Fd()) {
+		if isatty.IsTerminal(os.Stderr.Fd()) {
 			blue := color.New(color.FgBlue).SprintfFunc()
-			fmt.Printf("KO: error committing data (%s)\n", blue(fmt.Sprintf("%v", err)))
+			fmt.Fprintf(os.Stderr, "KO: error committing data (%s)\n", blue(fmt.Sprintf("%v", err)))
 		} else {
-			fmt.Printf("KO: error committing data (%v)\n", err)
+			fmt.Fprintf(os.Stderr, "KO: error committing data (%v)\n", err)
 		}
 		return err
 	}
 
-	if isatty.IsTerminal(os.Stdout.Fd()) {
+	if isatty.IsTerminal(os.Stderr.Fd()) {
 		green := color.New(color.FgGreen).SprintfFunc()
 		red := color.New(color.FgRed).SprintfFunc()
 		magenta := color.New(color.FgMagenta).SprintfFunc()
-		fmt.Fprintf(os.Stdout, "OK: %s lines inserted, %s discarded out of %s\n",
+		fmt.Fprintf(os.Stderr, "OK: %s lines inserted, %s discarded out of %s\n",
 			green(fmt.Sprintf("%d", inserted)),
 			red(fmt.Sprintf("%d", discarded)),
 			magenta(fmt.Sprintf("%d", len(rows)-cmd.Headers)))
 	} else {
-		fmt.Fprintf(os.Stdout, "OK: %d lines inserted, %d discarded out of %d\n", inserted, discarded, len(rows)-cmd.Headers)
+		fmt.Fprintf(os.Stderr, "OK: %d lines inserted, %d discarded out of %d\n", inserted, discarded, len(rows)-cmd.Headers)
 	}
-
-	/*
-
-
-		file, err := os.OpenFile(cmd.CSV, os.O_RDONLY, 0)
-		if err != nil {
-			slog.Error("error opening CSV file", "error", err)
-			return err
-		}
-		defer file.Close()
-
-		slog.Debug("opening database")
-		db, err := sqlx.Connect("sqlite3", "records.db")
-		if err != nil {
-			slog.Error("error opening database", "error", err)
-			return err
-		}
-		defer db.Close()
-
-		slog.Debug("creating schema")
-		if _, err = db.Exec(schema); err != nil {
-			slog.Error("error creating schema", "error", err)
-			return err
-		}
-
-		csvReader := csv.NewReader(file)
-
-		dec, err := csvutil.NewDecoder(csvReader)
-		if err != nil {
-			slog.Error("error decoding CSV", "error", err)
-			return err
-		}
-
-		var records []Record
-		for {
-			var r Record
-			if err := dec.Decode(&r); err != nil {
-				if err.Error() == "EOF" {
-					break
-				}
-				slog.Error("error decoding CSV", "error", err)
-				return err
-			}
-			records = append(records, r)
-		}
-
-		fmt.Println(records)
-
-	*/
 	return nil
 }
 
