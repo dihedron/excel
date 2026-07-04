@@ -1,9 +1,9 @@
-_APPLICATION_NAME := excel
+#_APPLICATION_NAME := excel
 _APPLICATION_VERSION_MAJOR := 0
 _APPLICATION_VERSION_MINOR := 0
 _APPLICATION_VERSION_PATCH := 1
 _APPLICATION_VERSION=$(_APPLICATION_VERSION_MAJOR).$(_APPLICATION_VERSION_MINOR).$(_APPLICATION_VERSION_PATCH)
-_APPLICATION_DESCRIPTION := Load data from CSV and process it in a SQLite DB.
+_APPLICATION_DESCRIPTION := Import data from CSV into SQLite and manipulate it.
 _APPLICATION_COPYRIGHT := 2026 © Andrea Funtò
 _APPLICATION_LICENSE := MIT
 _APPLICATION_LICENSE_URL := https://opensource.org/license/agpl-v3
@@ -12,7 +12,7 @@ _APPLICATION_MAINTAINER=dihedron.dev@gmail.com
 _APPLICATION_VENDOR=dihedron.dev@gmail.com
 _APPLICATION_PRODUCER_URL=https://github.com/dihedron/
 _APPLICATION_DOWNLOAD_URL=$(_APPLICATION_PRODUCER_URL)$(_APPLICATION_NAME)
-_APPLICATION_METADATA_PACKAGE=$$(grep "module .*" go.mod | sed 's/module //gi')/metadata
+_APPLICATION_METADATA_PACKAGE=$$(grep "module .*" go.mod | sed 's/module //gi')/pkg/metadata
 #_APPLICATION_DOTENV_VAR_NAME=
 
 

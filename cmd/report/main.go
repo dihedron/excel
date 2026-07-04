@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/dihedron/excel/command"
+	"github.com/dihedron/excel/cmd/report/command"
 	"github.com/jessevdk/go-flags"
 )
 

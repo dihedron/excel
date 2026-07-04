@@ -7,7 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dihedron/excel/model"
+	"github.com/dihedron/excel/cmd/report/model"
+	"github.com/dihedron/excel/pkg/cache"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -30,7 +31,7 @@ type Aumento struct {
 	AlPrimoAnno bool
 }
 
-var cidToName = NewCache[string, string]()
+var cidToName = cache.New[string, string]()
 
 func Avanzamenti(db *sqlx.DB) error {
 

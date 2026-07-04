@@ -10,7 +10,7 @@ import (
 	"runtime/pprof"
 	"strings"
 
-	"github.com/dihedron/excel/metadata"
+	"github.com/dihedron/excel/pkg/metadata"
 	"github.com/joho/godotenv"
 )
 

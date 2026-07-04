@@ -1,4 +1,4 @@
-package load
+package input
 
 import (
 	"context"
@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dihedron/excel/command/base"
+	"github.com/dihedron/excel/internal/command/base"
 	"github.com/fatih/color"
 	"github.com/jmoiron/sqlx"
 	"github.com/mattn/go-isatty"
@@ -19,7 +19,7 @@ import (
 	"github.com/xuri/excelize/v2"
 )
 
-type Load struct {
+type Import struct {
 	base.Command
 	File     string    `short:"f" long:"file" description:"The Excel file to load." required:"true"`
 	Sheet    string    `short:"s" long:"sheet" description:"The sheet to load." required:"true"`
@@ -29,34 +29,6 @@ type Load struct {
 	Positional struct {
 		Statement string `positional-arg-name:"statement" description:"The SQL statement to execute." required:"yes"`
 	} `positional-args:"yes" required:"yes"`
-}
-
-type Mapping struct {
-	Name      string
-	Offset    int
-	Value     string
-	Converter func(string) (any, error)
-}
-
-func (m *Mapping) UnmarshalFlag(value string) error {
-	values := strings.Split(value, ":")
-	m.Name = values[0]
-	if offset, err := getOffset(values[1]); err == nil && offset > -1 {
-		m.Offset = offset
-		if len(values) > 2 {
-			if values[2] == "int" {
-				m.Converter = ToInt()
-			} else if strings.HasPrefix(values[2], "time") {
-				m.Converter = ToTime(getFormat(values[2]))
-			} else if values[2] == "segmento" {
-				m.Converter = ToSegmento()
-			}
-		}
-	} else {
-		m.Offset = -1
-		m.Value = values[1]
-	}
-	return nil
 }
 
 type Filter struct {
@@ -83,7 +55,7 @@ func (s *Sheet) UnmarshalFlag(value string) error {
 	return nil
 }
 
-func (cmd *Load) Execute(args []string) error {
+func (cmd *Import) Execute(args []string) error {
 
 	//slog.Debug("opening CVS file", "file", cmd.File, "sheet", cmd.Sheet, "mappings", cmd.Columns, "filters", cmd.Filters)
 	slog.Debug("opening CVS file", "file", cmd.File, "sheet", cmd.Sheet, "mappings", cmd.Mappings)

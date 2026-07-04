@@ -7,8 +7,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/dihedron/excel/command/base"
-	"github.com/dihedron/excel/encoder"
+	"github.com/dihedron/excel/internal/command/base"
+	"github.com/dihedron/excel/pkg/encoder"
 	"github.com/fatih/color"
 	"github.com/jmoiron/sqlx"
 	"github.com/mattn/go-isatty"

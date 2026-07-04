@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/dihedron/excel/metadata"
+	"github.com/dihedron/excel/pkg/metadata"
 )
 
 // Version is the command that prints information about the application

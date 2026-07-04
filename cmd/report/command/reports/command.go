@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/dihedron/excel/collections"
-	"github.com/dihedron/excel/logic"
-	"github.com/dihedron/excel/model"
+	"github.com/dihedron/excel/cmd/report/logic"
+	"github.com/dihedron/excel/cmd/report/model"
+	"github.com/dihedron/excel/pkg/collections"
 	"github.com/jmoiron/sqlx"
 )
 

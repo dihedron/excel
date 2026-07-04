@@ -1,7 +1,7 @@
 package logic
 
 import (
-	"github.com/dihedron/excel/model"
+	"github.com/dihedron/excel/cmd/report/model"
 )
 
 func EleggibiliAConsiglierePerAnno(fatti []model.Fatto) (map[int][]model.Fatto, map[int][]model.Fatto, map[int][]model.Fatto, error) {

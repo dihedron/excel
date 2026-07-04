@@ -3,7 +3,7 @@ package logic
 import (
 	"strings"
 
-	"github.com/dihedron/excel/model"
+	"github.com/dihedron/excel/cmd/report/model"
 )
 
 func isInSDDC(fatto model.Fatto) bool {
