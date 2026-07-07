@@ -43,22 +43,21 @@ func (f *Filter) UnmarshalFlag(value string) error {
 	return nil
 }
 
-type Sheet struct {
-	Name  string
-	Table string
-}
+// type Sheet struct {
+// 	Name  string
+// 	Table string
+// }
 
-func (s *Sheet) UnmarshalFlag(value string) error {
-	values := strings.Split(value, ":")
-	s.Name = values[0]
-	s.Table = values[1]
-	return nil
-}
+// func (s *Sheet) UnmarshalFlag(value string) error {
+// 	values := strings.Split(value, ":")
+// 	s.Name = values[0]
+// 	s.Table = values[1]
+// 	return nil
+// }
 
 func (cmd *Import) Execute(args []string) error {
 
-	//slog.Debug("opening CVS file", "file", cmd.File, "sheet", cmd.Sheet, "mappings", cmd.Columns, "filters", cmd.Filters)
-	slog.Debug("opening CVS file", "file", cmd.File, "sheet", cmd.Sheet, "mappings", cmd.Mappings)
+	slog.Debug("opening eXcel file", "file", cmd.File, "sheet", cmd.Sheet, "mappings", cmd.Mappings)
 
 	// open the Excel file
 	f, err := excelize.OpenFile(cmd.File)
