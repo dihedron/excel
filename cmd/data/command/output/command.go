@@ -23,6 +23,7 @@ type Export struct {
 }
 
 func (cmd *Export) Execute(args []string) error {
+
 	slog.Debug("exporting data")
 	if cmd.Format == "excel" && (!strings.HasSuffix(strings.ToLower(cmd.File), ".xlsx") || cmd.Sheet == "") {
 		slog.Error("invalid output file and sheet name")
@@ -111,6 +112,9 @@ func (cmd *Export) Execute(args []string) error {
 		}
 		if cmd.Format == "excel" {
 			options = append(options, encoder.WithFile(cmd.File), encoder.WithSheet(cmd.Sheet))
+			if cmd.Headers {
+				options = append(options, encoder.WithHeaders())
+			}
 		}
 		e, err := encoder.New(cmd.Format, options...)
 		if err != nil {

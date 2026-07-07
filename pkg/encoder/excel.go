@@ -32,6 +32,7 @@ func WithFile(file string, options ...excelize.Options) Option {
 func WithSheet(sheet string) Option {
 	return func(e Encoder) error {
 		if ex, ok := e.(*ExcelEncoder); ok {
+			ex.sheet = sheet
 			ex.excel.NewSheet(sheet)
 		}
 		// silently ignore invalid type error
@@ -59,7 +60,7 @@ func (e *ExcelEncoder) Encode(w io.Writer, data any) error {
 		return fmt.Errorf("invalid data type, expected map[string]any got %t", data)
 	}
 
-	slog.Debug("entity ready to be encoded", "entity", entity)
+	//slog.Debug("entity ready to be encoded", "entity", entity)
 
 	// extract and sort map keys to establish consistent columns
 	var headers []string
@@ -72,12 +73,14 @@ func (e *ExcelEncoder) Encode(w io.Writer, data any) error {
 	if e.headers {
 		// write the header row only the first time
 		for index, header := range headers {
-			// Convert column index (0, 1, 2) to Excel column name (A, B, C)
+			// convert column index (0, 1, 2) to Excel column name (A, B, C)
 			cell, err := excelize.CoordinatesToCellName(index+1, 1)
 			if err != nil {
-				slog.Error("failed to get cell name", "index", index, "error", err)
+				slog.Error("failed to get cell name", "column", index+1, "row", e.current+1, "error", err)
 				return err
 			}
+			//fmt.Printf("header %s: %s\n", cell, header)
+			slog.Debug("setting header cell", "sheet", e.sheet, "cell", cell, "header", header)
 			e.excel.SetCellValue(e.sheet, cell, header)
 		}
 		// don't write the headers anymore
@@ -88,33 +91,21 @@ func (e *ExcelEncoder) Encode(w io.Writer, data any) error {
 	//e.current++ //:= rowIdx + 2 // Rows in Excel are 1-indexed, and row 1 is the header
 
 	for index, header := range headers {
-		cell, err := excelize.CoordinatesToCellName(index+1, e.current)
+		cell, err := excelize.CoordinatesToCellName(index+1, e.current+1)
 		if err != nil {
-			slog.Error("failed to get cell name", "column", index+1, "row", e.current, "error", err)
+			slog.Error("failed to get cell name", "column", index+1, "row", e.current+1, "error", err)
 		}
 
 		// Fetch value from the map using the header key
 		value := entity[header]
-		e.excel.SetCellValue(e.sheet, cell, value)
+		slog.Debug("setting value cell", "sheet", e.sheet, "cell", cell, "header", header, "value", value)
+		if err := e.excel.SetCellValue(e.sheet, cell, value); err != nil {
+			slog.Debug("failed to set cell value", "sheet", e.sheet, "cell", cell, "header", header, "value", value, "error", err)
+		}
+
 	}
 
-	// if e.writer == nil {
-	// 	e.writer = csv.NewWriter(w)
-	// }
-
-	// var (
-	// 	record []string
-	// 	err    error
-	// )
-	// if e.mapper != nil {
-	// 	record, err = e.mapper(data)
-	// 	if err != nil {
-	// 		return err
-	// 	}
-	// } else {
-	// 	return errors.New("no mapper function provided")
-	// }
-	// e.writer.Write(record)
+	e.current++
 	return nil
 }
 
