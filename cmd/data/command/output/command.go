@@ -14,8 +14,8 @@ import (
 
 type Export struct {
 	base.Command
-	File       string `short:"f" long:"file" description:"The Excel file to write." required:"true"`
-	Sheet      string `short:"s" long:"sheet" description:"The sheet to write." required:"true"`
+	File       string `short:"f" long:"file" description:"The Excel file to write." required:"false"`
+	Sheet      string `short:"s" long:"sheet" description:"The sheet to write." required:"false"`
 	Headers    bool   `short:"h" long:"headers" description:"Whether to add the header." optional:"true"`
 	Positional struct {
 		Statement string `positional-arg-name:"statement" description:"The SQL statement to execute." required:"yes"`
@@ -23,8 +23,11 @@ type Export struct {
 }
 
 func (cmd *Export) Execute(args []string) error {
-	slog.Debug("opening eXcel file", "file", cmd.File, "sheet", cmd.Sheet)
-
+	slog.Debug("exporting data")
+	if cmd.Format == "excel" && (!strings.HasSuffix(strings.ToLower(cmd.File), ".xlsx") || cmd.Sheet == "") {
+		slog.Error("invalid output file and sheet name")
+		return fmt.Errorf("when exporting in excel format, a file and a sheet name must be specified")
+	}
 	// connect using sqlx (wraps standard database/sql)
 	db, err := sqlx.Connect("sqlite3", cmd.DB)
 	if err != nil {
@@ -131,6 +134,5 @@ func (cmd *Export) Execute(args []string) error {
 		slog.Error("invalid export operation", "query", cmd.Positional.Statement)
 		return fmt.Errorf("invalid statement: %s", cmd.Positional.Statement)
 	}
-
 	return nil
 }

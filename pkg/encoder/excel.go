@@ -56,8 +56,10 @@ func (e *ExcelEncoder) Encode(w io.Writer, data any) error {
 		ok     bool
 	)
 	if entity, ok = data.(map[string]any); !ok {
-		return fmt.Errorf("invalid data type, expected map[string]nay got %t", data)
+		return fmt.Errorf("invalid data type, expected map[string]any got %t", data)
 	}
+
+	slog.Debug("entity ready to be encoded", "entity", entity)
 
 	// extract and sort map keys to establish consistent columns
 	var headers []string
