@@ -88,8 +88,6 @@ func (e *ExcelEncoder) Encode(w io.Writer, data any) error {
 		e.current++
 	}
 
-	//e.current++ //:= rowIdx + 2 // Rows in Excel are 1-indexed, and row 1 is the header
-
 	for index, header := range headers {
 		cell, err := excelize.CoordinatesToCellName(index+1, e.current+1)
 		if err != nil {
@@ -104,7 +102,6 @@ func (e *ExcelEncoder) Encode(w io.Writer, data any) error {
 		}
 
 	}
-
 	e.current++
 	return nil
 }

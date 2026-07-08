@@ -102,16 +102,21 @@ func (cmd *Query) Execute(args []string) error {
 
 		if isatty.IsTerminal(os.Stderr.Fd()) {
 			green := color.New(color.FgGreen).SprintfFunc()
+			blue := color.New(color.FgBlue).SprintfFunc()
 			if len(entities) == 1 {
-				fmt.Fprintf(os.Stderr, "OK: %s entity retrieved\n", green(fmt.Sprintf("%d", len(entities))))
+				fmt.Fprintf(os.Stderr, "COMMAND: %s\n", blue(strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`)))
+				fmt.Fprintf(os.Stderr, " RESULT: %s entity retrieved\n", green(fmt.Sprintf("%d", len(entities))))
 			} else {
-				fmt.Fprintf(os.Stderr, "OK: %s entities retrieved\n", green(fmt.Sprintf("%d", len(entities))))
+				fmt.Fprintf(os.Stderr, "COMMAND: %s\n", blue(strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`)))
+				fmt.Fprintf(os.Stderr, " RESULT: %s entities retrieved\n", green(fmt.Sprintf("%d", len(entities))))
 			}
 		} else {
 			if len(entities) == 1 {
-				fmt.Fprintf(os.Stderr, "OK: %d entity retrieved\n", len(entities))
+				fmt.Fprintf(os.Stderr, "COMMAND: %s\n", strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`))
+				fmt.Fprintf(os.Stderr, " RESULT: %d entity retrieved\n", len(entities))
 			} else {
-				fmt.Fprintf(os.Stderr, "OK: %d entities retrieved\n", len(entities))
+				fmt.Fprintf(os.Stderr, "COMMAND: %s\n", strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`))
+				fmt.Fprintf(os.Stderr, " RESULT: %d entities retrieved\n", len(entities))
 			}
 		}
 
@@ -148,9 +153,12 @@ func (cmd *Query) Execute(args []string) error {
 		}
 		if isatty.IsTerminal(os.Stderr.Fd()) {
 			green := color.New(color.FgGreen).SprintfFunc()
-			fmt.Fprintf(os.Stderr, "OK: %s rows affected\n", green(fmt.Sprintf("%d", affected)))
+			blue := color.New(color.FgBlue).SprintfFunc()
+			fmt.Fprintf(os.Stderr, "COMMAND: %s\n", blue(strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`)))
+			fmt.Fprintf(os.Stderr, " RESULT: %s rows affected\n", green(fmt.Sprintf("%d", affected)))
 		} else {
-			fmt.Fprintf(os.Stderr, "OK: %d rows affected\n", affected)
+			fmt.Fprintf(os.Stderr, "COMMAND: %s\n", strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`))
+			fmt.Fprintf(os.Stderr, " RESULT: %d rows affected\n", affected)
 		}
 	}
 	return nil

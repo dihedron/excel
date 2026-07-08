@@ -273,9 +273,12 @@ rows:
 		slog.Error("failed committing data to database", "error", err)
 		if isatty.IsTerminal(os.Stderr.Fd()) {
 			blue := color.New(color.FgBlue).SprintfFunc()
-			fmt.Fprintf(os.Stderr, "KO: error committing data (%s)\n", blue(fmt.Sprintf("%v", err)))
+			red := color.New(color.FgRed).SprintfFunc()
+			fmt.Fprintf(os.Stderr, "COMMAND: %s\n", blue(strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`)))
+			fmt.Fprintf(os.Stderr, " RESULT: %s\n", red(fmt.Sprintf("%v", err)))
 		} else {
-			fmt.Fprintf(os.Stderr, "KO: error committing data (%v)\n", err)
+			fmt.Fprintf(os.Stderr, "COMMAND: %s\n", strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`))
+			fmt.Fprintf(os.Stderr, " RESULT: %v\n", err)
 		}
 		return err
 	}
@@ -284,12 +287,15 @@ rows:
 		green := color.New(color.FgGreen).SprintfFunc()
 		red := color.New(color.FgRed).SprintfFunc()
 		magenta := color.New(color.FgMagenta).SprintfFunc()
-		fmt.Fprintf(os.Stderr, "OK: %s lines inserted, %s discarded out of %s\n",
+		blue := color.New(color.FgBlue).SprintfFunc()
+		fmt.Fprintf(os.Stderr, "COMMAND: %s\n", blue(strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`)))
+		fmt.Fprintf(os.Stderr, " RESULT: %s lines inserted, %s discarded out of %s\n",
 			green(fmt.Sprintf("%d", inserted)),
 			red(fmt.Sprintf("%d", discarded)),
 			magenta(fmt.Sprintf("%d", len(rows)-cmd.Headers)))
 	} else {
-		fmt.Fprintf(os.Stderr, "OK: %d lines inserted, %d discarded out of %d\n", inserted, discarded, len(rows)-cmd.Headers)
+		fmt.Fprintf(os.Stderr, "COMMAND: %s\n", strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`))
+		fmt.Fprintf(os.Stderr, " RESULT: %d lines inserted, %d discarded out of %d\n", inserted, discarded, len(rows)-cmd.Headers)
 	}
 	return nil
 }
@@ -325,7 +331,7 @@ func getOffset(value string) (int, error) {
 		slog.Error("invalid format in mapping", "value", value, "error", err)
 		return NoOffset, err
 	}
-	slog.Debug("mapping does not represnet a column offset")
+	slog.Debug("mapping does not represent a column offset")
 	return NoOffset, nil
 }
 
