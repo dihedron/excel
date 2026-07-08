@@ -90,8 +90,14 @@ func (cmd *Export) Execute(args []string) error {
 				// we convert them to standard Go strings for easier use
 				if b, ok := (*val).([]byte); ok {
 					entity[column] = string(b)
+					// if strings.Contains(column, "decorr") {
+					// 	fmt.Printf("[1] %s: %s\n", column, entity[column])
+					// }
 				} else {
 					entity[column] = *val
+					// if strings.Contains(column, "decorr") {
+					// 	fmt.Printf("[2] %s: %s\n", column, *val)
+					// }
 				}
 			}
 
@@ -145,7 +151,6 @@ func (cmd *Export) Execute(args []string) error {
 			fmt.Fprintf(os.Stderr, "COMMAND: %s\n", strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`))
 			fmt.Fprintf(os.Stderr, " RESULT: %d rows exported\n", len(entities))
 		}
-
 	} else {
 		slog.Error("invalid export operation", "query", cmd.Positional.Statement)
 		return fmt.Errorf("invalid statement: %s", cmd.Positional.Statement)

@@ -71,6 +71,7 @@ func (cmd *Query) Execute(args []string) error {
 			// 5. build the map for this specific row
 			entity := make(map[string]any)
 			for i, column := range columns {
+
 				// dereference the pointer to get the actual value
 				val := pointers[i].(*any)
 
@@ -79,6 +80,10 @@ func (cmd *Query) Execute(args []string) error {
 					entity[column] = nil
 					continue
 				}
+
+				// if strings.Contains(column, "decorr") {
+				// 	fmt.Printf("%s: %v\n", column, val)
+				// }
 
 				// type assertion: many drivers return strings/varchars as []byte;;
 				// we convert them to standard Go strings for easier use
