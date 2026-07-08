@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"os"
 	"sort"
 
 	"github.com/xuri/excelize/v2"
@@ -111,7 +110,7 @@ func (e *ExcelEncoder) Close() error {
 		if err := e.excel.SaveAs(e.path); err != nil {
 			slog.Error("failed to save file", "path", e.path, "error", err)
 		}
-		fmt.Fprintf(os.Stderr, "OK: data exported to %s\n", e.path)
+		//fmt.Fprintf(os.Stderr, "OK: data exported to %s\n", e.path)
 		return e.excel.Close()
 	}
 	return nil

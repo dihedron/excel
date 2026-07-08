@@ -8,7 +8,9 @@ import (
 
 	"github.com/dihedron/excel/internal/command/base"
 	"github.com/dihedron/excel/pkg/encoder"
+	"github.com/fatih/color"
 	"github.com/jmoiron/sqlx"
+	"github.com/mattn/go-isatty"
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -23,7 +25,6 @@ type Export struct {
 }
 
 func (cmd *Export) Execute(args []string) error {
-
 	slog.Debug("exporting data")
 	if cmd.Format == "excel" && (!strings.HasSuffix(strings.ToLower(cmd.File), ".xlsx") || cmd.Sheet == "") {
 		slog.Error("invalid output file and sheet name")
@@ -134,6 +135,17 @@ func (cmd *Export) Execute(args []string) error {
 				return err
 			}
 		}
+
+		if isatty.IsTerminal(os.Stderr.Fd()) {
+			green := color.New(color.FgGreen).SprintfFunc()
+			blue := color.New(color.FgBlue).SprintfFunc()
+			fmt.Fprintf(os.Stderr, "COMMAND: %s\n", blue(strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`)))
+			fmt.Fprintf(os.Stderr, " RESULT: %s rows exported\n", green(fmt.Sprintf("%d", len(entities))))
+		} else {
+			fmt.Fprintf(os.Stderr, "COMMAND: %s\n", strings.ReplaceAll(cmd.Positional.Statement, `%`, `%%`))
+			fmt.Fprintf(os.Stderr, " RESULT: %d rows exported\n", len(entities))
+		}
+
 	} else {
 		slog.Error("invalid export operation", "query", cmd.Positional.Statement)
 		return fmt.Errorf("invalid statement: %s", cmd.Positional.Statement)
